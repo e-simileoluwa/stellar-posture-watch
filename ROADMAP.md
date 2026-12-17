@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-17T13:02Z (test: pin boundary behaviour for render_report Finding, Refused, escape, fenced)
+Last updated: 2026-12-17T13:17Z (pin render_report Finding/Refused/escape/fenced boundary tests, tasks 9.74-9.77)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -819,24 +819,24 @@ it is why this repository's value right now is the plumbing rather than the find
   a missing required field and a non-dict entry still return `None` (no previous state);
   `tests/test_state_validation.py` covers both raise paths, all None-returning paths, and second-
   entry validation. **Issue:** #58.
-- [x] **9.70** Pin `Finding` boundary behaviour with direct unit tests. Done-when:
+- [x] **9.74** Pin `Finding` boundary behaviour with direct unit tests. Done-when:
   `tests/test_scripts_render_reportpy_finding.py` calls `Finding()` with empty-string boundary
   fields and a representative populated finding, asserting the exact mapping and insertion order,
   and pins the total `TypedDict` definition (required keys, `str` annotations via
   `get_type_hints`, and unvalidated partial/extra-key construction at runtime). Production code,
   escaping, and the hidden state comment are unchanged. **Issue:** #230.
-- [x] **9.71** Pin `Refused` boundary behaviour with direct unit tests. Done-when:
+- [x] **9.75** Pin `Refused` boundary behaviour with direct unit tests. Done-when:
   `tests/test_scripts_render_reportpy_refused.py` constructs `Refused()` with no argument, an
   empty message, and a representative refusal message, asserting `str()` and `args`, raise and
   catch behaviour as `Refused` and `Exception`, and the direct `Exception` subclass hierarchy.
   Production code, escaping, and the hidden state comment are unchanged. **Issue:** #231.
-- [x] **9.72** Pin `escape` boundary behaviour with direct unit tests. Done-when:
+- [x] **9.76** Pin `escape` boundary behaviour with direct unit tests. Done-when:
   `tests/test_scripts_render_reportpy_escape.py` calls `escape()` with the empty string,
   non-string values, line-ending-only and mixed line endings, every markdown special plus
   backslash, standalone and word-adjacent mentions, bidi and zero-width characters, and a
   combined hostile input, asserting exact outputs. Production code, escaping behaviour, and the
   hidden state comment are unchanged. **Issue:** #232.
-- [x] **9.73** Pin `fenced` boundary behaviour with direct unit tests. Done-when:
+- [x] **9.77** Pin `fenced` boundary behaviour with direct unit tests. Done-when:
   `tests/test_scripts_render_reportpy_fenced.py` calls `fenced()` with the empty string,
   non-string values, pipes, backticks, a combined pipe-and-backtick input, standalone and
   word-adjacent mentions, markdown specials other than pipe and backtick, and an embedded
@@ -916,7 +916,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
-| 2026-12-17T13:02Z | Add focused boundary unit tests for `render_report.Finding` (#230), `render_report.Refused` (#231), `render_report.escape` (#232), and `render_report.fenced` (#233) without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.70, 9.71, 9.72, 9.73 |
+| 2026-12-17T13:17Z | Add focused boundary unit tests for `render_report.Finding` (#230, 9.74), `render_report.Refused` (#231, 9.75), `render_report.escape` (#232, 9.76), and `render_report.fenced` (#233, 9.77) without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.74, 9.75, 9.76, 9.77 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
 | 2026-11-25 | Task 3.8 closes: record Tuesday 2026-11-10 scheduled run proof (Run 42826185995, Job 129863979977), verify fallback leave-alone path with no inputs context; earlier 65434172 note in `docs/MAINNET_RUN.md` superseded on 2026-11-28. | 3.8 |
 | 2026-11-25 | Merged dependabot PR #178: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned tool and action versions move together. | none ticked |
